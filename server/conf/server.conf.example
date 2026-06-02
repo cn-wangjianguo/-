@@ -1,0 +1,17 @@
+ip 0.0.0.0
+port 18000
+thread_num 4
+task_num 10000
+video_path ./data/recordings
+log_file ./logs/server.log
+
+db_host 127.0.0.1
+db_port 3306
+db_user smarthome_app
+db_password CHANGE_ME_DB_PASSWORD
+db_name smarthome_app
+
+camera_secret CHANGE_ME_CAMERA_SECRET
+ffmpeg_bin ffmpeg
+record_segment_seconds 10
+record_max_seconds 60

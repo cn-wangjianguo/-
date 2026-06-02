@@ -1,0 +1,44 @@
+# Build outputs
+client/build/
+client/build_check/
+server/build/
+build/
+
+# Runtime data
+server/data/
+server/logs/
+data/
+logs/
+*.log
+
+# Local configuration and secrets
+server/conf/server.conf
+*.env
+*.local
+
+# Compiled artifacts
+*.exe
+*.dll
+*.o
+*.obj
+*.a
+*.lib
+*.pdb
+
+# CMake / Qt generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+moc_*.cpp
+moc_*.h
+moc_predefs.h
+qrc_*.cpp
+ui_*.h
+*.pro.user*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
