@@ -2,6 +2,32 @@
 
 根据 `10.APP` 项目资料落地的可运行项目，包含 Linux C++ 服务端、MySQL 表结构和 Windows Qt 客户端。
 
+## 技术栈
+
+- C++11
+- Qt 5.14.2
+- CMake
+- MySQL
+- TCP Socket
+- TLV 自定义协议
+- FFmpeg / ffplay
+- Windows Qt 客户端
+- Linux 服务端
+
+## 功能
+
+- 用户注册、登录和 token 会话
+- 密码加盐加密存储，不保存明文密码
+- 用户名输入框失焦自动检测用户名是否存在
+- 摄像头列表查询
+- RTSP/RTMP 实时监控播放
+- 外部播放器调试实时流
+- 云台 8 方向控制和停止控制
+- 录像列表、录像启动和录像停止
+- 智慧厨房传感器状态展示
+- 操作日志查询
+- TLV 协议命令行测试脚本
+
 ## 目录结构
 
 - `server/`：C++11 TCP/TLV 服务端，包含配置、日志、MySQL、HTTP 转发、录像调用、智慧厨房和操作日志。
@@ -80,23 +106,26 @@ cp conf/server.conf.example conf/server.conf
 本机使用 Qt 5.14.2 + MinGW 64 编译：
 
 ```powershell
-cd D:\codex_workspace_router\SmartHomeMonitorApp\client\build
+cd client
+mkdir build
+cd build
 $env:Path='D:\qt\Tools\mingw730_64\bin;D:\qt\5.14.2\mingw73_64\bin;' + $env:Path
 D:\qt\5.14.2\mingw73_64\bin\qmake.exe ..\SmartHomeMonitorClient.pro
 D:\qt\Tools\mingw730_64\bin\mingw32-make.exe -j2
-D:\qt\5.14.2\mingw73_64\bin\windeployqt.exe D:\codex_workspace_router\SmartHomeMonitorApp\client\build\release\SmartHomeMonitorClient.exe
+D:\qt\5.14.2\mingw73_64\bin\windeployqt.exe .\release\SmartHomeMonitorClient.exe
 ```
 
 生成文件：
 
 ```text
-D:\codex_workspace_router\SmartHomeMonitorApp\client\build\release\SmartHomeMonitorClient.exe
+client\build\release\SmartHomeMonitorClient.exe
 ```
 
-桌面启动脚本：
+运行：
 
-```text
-C:\Users\Lenovo\Desktop\启动智能家居监控系统_18000.bat
+```powershell
+cd client\build\release
+.\SmartHomeMonitorClient.exe
 ```
 
 客户端如果需要直连摄像头云台接口，请在启动前设置签名密钥：
@@ -114,3 +143,27 @@ python3 scripts/tlv_client.py register --username demo --password demo123
 python3 scripts/tlv_client.py login --username demo --password demo123
 python3 scripts/tlv_client.py cameras --token <登录返回 token>
 ```
+
+## 截图
+
+可以在项目完善后补充：
+
+- 登录窗口
+- 监控主界面
+- 摄像头列表
+- 云台控制区域
+- 智慧厨房状态页
+- 操作日志页
+
+## 已知限制
+
+- 客户端直连云台需要客户端能访问摄像头局域网地址。
+- 公网服务器通常无法直接访问局域网摄像头，需要根据部署环境选择直连或转发。
+- RTSP/RTMP 播放效果依赖摄像头流、网络质量和 Qt 多媒体后端。
+
+## Roadmap
+
+- 增加截图和演示视频
+- 增加自动化测试或集成测试
+- 增加更完整的权限管理
+- 增加跨平台客户端构建说明

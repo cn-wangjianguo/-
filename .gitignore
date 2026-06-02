@@ -3,6 +3,9 @@ client/build/
 client/build_check/
 server/build/
 build/
+debug/
+release/
+cmake-build-*/
 
 # Runtime data
 server/data/
@@ -23,6 +26,8 @@ server/conf/server.conf
 *.obj
 *.a
 *.lib
+*.so
+*.dylib
 *.pdb
 
 # CMake / Qt generated files
@@ -35,10 +40,31 @@ moc_*.h
 moc_predefs.h
 qrc_*.cpp
 ui_*.h
+*.pro.user
 *.pro.user*
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
 
 # OS / editor files
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+
+# Secret-like files
+.env
+config.toml
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+
+# Codex local caches; keep project skills trackable
+.codex/tmp/
+.codex/cache/
